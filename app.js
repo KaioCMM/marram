@@ -182,6 +182,25 @@
     update();
   }
 
+  /* ---------- Home: materials rail. Pick a swatch, the close-up and caption follow. ---------- */
+  const matBig = $('.mat-big');
+  if (matBig) {
+    const light = $('[data-mat-light]'), dark = $('[data-mat-dark]'), name = $('[data-mat-name]'), group = $('[data-mat-group]'), line = $('[data-mat-line]');
+    $$('.sw').forEach(b => b.addEventListener('click', () => {
+      $$('.sw').forEach(x => x.setAttribute('aria-checked', 'false'));
+      b.setAttribute('aria-checked', 'true');
+      matBig.classList.add('swap');
+      setTimeout(() => {
+        const alt = b.dataset.name + ' ' + b.dataset.group.toLowerCase() + ', close up';
+        light.src = b.dataset.light; dark.src = b.dataset.dark; light.alt = dark.alt = alt;
+        name.textContent = b.dataset.name; group.textContent = ' · ' + b.dataset.group; line.textContent = b.dataset.line;
+        const done = () => matBig.classList.remove('swap');
+        const vis = getComputedStyle(dark).display === 'none' ? light : dark;
+        if (vis.complete) done(); else vis.addEventListener('load', done, { once: true });
+      }, reduce ? 0 : 180);
+    }));
+  }
+
   /* ---------- Home: 3D switcher. One WebGL context for the band; reduced motion stops auto-rotate. ---------- */
   if (reduce) $$('model-viewer').forEach(m => m.removeAttribute('auto-rotate'));
   const mv = $('#coll-model');
