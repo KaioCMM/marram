@@ -9,7 +9,9 @@ catalogue and a product page. One design system, light and dark mode, responsive
 
 ## In motion
 
-<!-- video: added through the GitHub editor so it plays inline -->
+A 56-second walkthrough of the live site (recorded, not mocked):
+
+https://github.com/user-attachments/assets/76397bb0-b408-4699-885f-ec153acaef62
 
 | The chair follows your pointer | Four pieces, one 3D viewer |
 |---|---|
