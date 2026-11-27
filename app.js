@@ -26,19 +26,34 @@
   }
 
   const money = n => '$' + n.toLocaleString('en-US');
+  /* Count-up: feedback that a value changed (skipped under reduced motion) */
+  const tween = (el, from, to, fmt, ms = 500) => {
+    if (reduce || from === to) { el.textContent = fmt(to); return; }
+    const id = (el._tw = (el._tw || 0) + 1), t0 = performance.now();
+    const step = now => {
+      if (el._tw !== id) return;
+      const k = Math.min(1, (now - t0) / ms), e = 1 - Math.pow(1 - k, 3);
+      el.textContent = fmt(Math.round(from + (to - from) * e));
+      if (k < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+    setTimeout(() => { if (el._tw === id) el.textContent = fmt(to); }, ms + 60); /* exact value even if frames are throttled */
+  };
 
   /* Home: module builder (sample prices) */
   const builder = document.querySelector('[data-builder]');
   if (builder) {
     const total = builder.querySelector('[data-total]');
     const count = builder.querySelector('[data-count]');
+    let last = null;
     const update = () => {
       let sum = 0, n = 0;
       builder.querySelectorAll('.module').forEach(m => {
         const q = +m.querySelector('output').value;
         sum += q * +m.dataset.price; n += q;
       });
-      total.textContent = money(sum);
+      if (last === null) total.textContent = money(sum); else tween(total, last, sum, money);
+      last = sum;
       count.textContent = n + (n === 1 ? ' module' : ' modules');
     };
     builder.querySelectorAll('.stepper').forEach(s => {
@@ -127,15 +142,25 @@
 
   /* Home: 3D collection switcher, one WebGL context for six pieces. Reduced motion stops auto-rotate. */
   if (reduce) document.querySelectorAll('model-viewer').forEach(m => m.removeAttribute('auto-rotate'));
+  /* Numbers band: count up once when it scrolls into view */
+  const band = document.querySelector('.nums');
+  if (band && !reduce && 'IntersectionObserver' in window) {
+    const nums = [...band.querySelectorAll('.n')].map(el => { const m = el.textContent.match(/^(\d+)(.*)$/); if (!m) return null; el.textContent = '0' + m[2]; return { el, to: +m[1], rest: m[2] }; }).filter(Boolean);
+    const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { nums.forEach(n => tween(n.el, 0, n.to, v => v + n.rest, 900)); io.disconnect(); } }, { threshold: .25 });
+    io.observe(band);
+  }
+
   const mv = document.getElementById('coll-model');
   if (mv) {
+    const viewer = mv.closest('.viewer');
     const name = document.querySelector('[data-name]'), meta = document.querySelector('[data-meta]'), priceOut = document.querySelector('.viewer [data-price]');
     document.querySelectorAll('.piece').forEach(b => b.addEventListener('click', () => {
       document.querySelectorAll('.piece').forEach(x => x.setAttribute('aria-pressed', 'false'));
       b.setAttribute('aria-pressed', 'true');
+      viewer.classList.add('swapping');
       mv.src = b.dataset.src; mv.alt = b.dataset.name + ', turnable in 3D';
       mv.cameraOrbit = b.dataset.orbit; mv.jumpCameraToGoal?.();
-      name.textContent = b.dataset.name; meta.textContent = b.dataset.meta; priceOut.textContent = b.dataset.price;
+      setTimeout(() => { name.textContent = b.dataset.name; meta.textContent = b.dataset.meta; priceOut.textContent = b.dataset.price; viewer.classList.remove('swapping'); }, 220);
     }));
   }
 })();

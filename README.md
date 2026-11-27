@@ -9,6 +9,8 @@ catalogue and a product page. One design system, light and dark mode, responsive
 
 ![Home: giant wordmark behind a turnable 3D lounge chair](docs/home-fold.jpg)
 
+![Turn them around: six 3D pieces switching into one viewer](docs/home-pieces.jpg)
+
 ## Pages
 
 | Page | What it does |
