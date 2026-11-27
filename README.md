@@ -17,15 +17,18 @@ catalogue and a product page. One design system, light and dark mode, responsive
 |---|---|
 | [Home](https://kaiocmm.github.io/marram/) `index.html` | 3D opening (drag the chair), "Turn them around" with six 3D pieces switching into one viewer, Dune builder with live price, manifesto, materials, workshop, numbers, rooms, reviews, FAQ, closing with design call and newsletter |
 | [Collection](https://kaiocmm.github.io/marram/collection.html) `collection.html` | Catalogue with filter chips and sort (state mirrored in the URL), promo tile inside the grid, empty state |
-| [Dune system](https://kaiocmm.github.io/marram/product.html) `product.html` | Product page: sticky gallery, fabric swatches, layout options with live price, quantity, assurances, four hero specs + full spec disclosure, story, reviews, related, sticky mobile buy bar |
+| [Product](https://kaiocmm.github.io/marram/product.html?p=tarn) `product.html?p=…` | One template for all eleven pieces, filled from the catalogue in `app.js`: 3D viewer first when the piece has a model, photos otherwise, finish swatches, Dune layouts with live price, quantity, four hero specs, related pieces, sticky mobile buy bar |
+| [Help](https://kaiocmm.github.io/marram/info.html) `info.html` | Delivery and returns, care, warranty, trade program, contact, privacy. Every footer link lands somewhere real |
 
 ## Screenshots
 
 Captured at 1440 × 900 (a common laptop and desktop viewport) and 390 px wide for mobile.
 
-### Product page
+### Product page, 3D piece and Dune sofa
 
-![Product page above the fold](docs/product-fold.jpg)
+![Tarn lounge chair product page with the 3D viewer](docs/product-tarn-fold.jpg)
+
+![Dune three-seat product page](docs/product-fold.jpg)
 
 ### Dark mode
 
@@ -62,8 +65,9 @@ Captured at 1440 × 900 (a common laptop and desktop viewport) and 390 px wide f
 - **Type:** Cabinet Grotesk (display) + General Sans (body), both free from Fontshare. Sans on purpose:
   the product is modern and modular, not heritage.
 - **Shape rule:** containers and images 12 px radius, every interactive element a pill. One rule, applied everywhere.
-- **No framework:** three static pages. HTML, CSS custom properties and about 150 lines of vanilla JS.
-  A framework would add build time and hide nothing that needs hiding.
+- **No framework, but real state:** HTML, CSS custom properties and one `app.js` holding the catalogue, a cart in `localStorage`
+  (badge, drawer, quantities, subtotal and deposit), a mobile menu, a contact modal with inline validation and a success state,
+  URL-synced filters and a data-driven product page. Nothing is wired to a backend, and the site says so where it matters.
 - **3D:** glTF models from [Poly Haven](https://polyhaven.com) (CC0), rendered with Google's
   [`<model-viewer>`](https://modelviewer.dev) web component. Drag to turn, auto-rotate switched off under
   `prefers-reduced-motion`, one WebGL context for the whole collection band. Models live in `models/` (about 10 MB, 1k textures).
@@ -71,7 +75,7 @@ Captured at 1440 × 900 (a common laptop and desktop viewport) and 390 px wide f
   IntersectionObserver, hover transitions on `transform`/`opacity` only. Everything collapses to static under `prefers-reduced-motion`.
 - **Accessibility:** skip link, visible focus rings, labelled icon buttons, decorative icons hidden,
   `scroll-margin-top` under the sticky header, 16 px inputs on mobile, `color-scheme` and `theme-color` per theme.
-- **Images:** Unsplash photography (free licence). Product names, prices, ratings and specs are sample data.
+- **Images:** Unsplash photography (free licence) for rooms, plus studio renders of the four 3D pieces made with `<model-viewer>` on the brand's own background, so catalogue and 3D match. Product names, prices and specs are sample data.
 
 ## Run it locally
 
@@ -86,7 +90,7 @@ Then open http://localhost:8765/. Append `?theme=dark` to any page to force dark
 ## Files
 
 ```
-index.html  collection.html  product.html
+index.html  collection.html  product.html  info.html
 styles.css   # tokens, components, page layouts, responsive rules
 app.js       # theme toggle, reveal, 3D switcher, builder, filters, product options
 models/      # Poly Haven glTF models (CC0) and their thumbnails
