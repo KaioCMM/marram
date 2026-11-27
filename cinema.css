@@ -1,0 +1,113 @@
+/* Marram, cinematic home. Builds on styles.css tokens; only what this page adds lives here. */
+:root{--cream:#F3F2EC;--deep:#141F19}
+[data-theme="dark"]{--cream:#ECEBE3;--deep:#0A100D}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--cream:#ECEBE3;--deep:#0A100D}}
+
+.cine main{overflow:hidden}
+
+/* ---------- Hero: wordmark behind, 3D piece in front ---------- */
+.c-hero{position:relative;min-height:min(calc(100dvh - 68px),880px);display:grid;grid-template-rows:1fr auto;padding-bottom:40px}
+.c-hero .word{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;overflow:hidden}
+.c-hero .word span{font-family:var(--display);font-weight:800;font-size:clamp(96px,23vw,340px);line-height:.85;letter-spacing:-.05em;color:var(--ink);display:inline-block;transform:translateY(8%)}
+.c-hero .stage{position:relative;z-index:1;display:flex;align-items:flex-end;justify-content:center;min-height:0}
+.c-hero model-viewer{width:min(880px,92vw);height:min(70vh,640px);--poster-color:transparent;--progress-bar-color:var(--accent);--progress-bar-height:2px;outline:none}
+.c-hero .hint{position:absolute;left:50%;bottom:0;transform:translateX(-50%);font-size:12px;color:var(--muted);display:inline-flex;align-items:center;gap:6px;background:color-mix(in srgb,var(--bg) 70%,transparent);padding:6px 12px;border-radius:var(--pill);backdrop-filter:blur(6px)}
+.c-hero .foot{position:relative;z-index:1;display:grid;grid-template-columns:1fr auto;align-items:end;gap:24px;padding-top:24px}
+.c-hero .foot h1{font-size:clamp(26px,2.4vw,34px);font-weight:700;letter-spacing:-.02em;max-width:18ch}
+.c-hero .foot p{color:var(--ink-2);margin-top:6px;max-width:40ch}
+.c-hero .foot .actions{display:flex;gap:10px}
+
+/* entry choreography (hierarchy: wordmark first, then the piece, then the copy) */
+@media (prefers-reduced-motion:no-preference){
+  .c-hero .word span{opacity:0;transform:translateY(14%);animation:wordIn 1.1s var(--ease) .1s forwards}
+  .c-hero .stage{opacity:0;transform:translateY(24px);animation:riseIn .9s var(--ease) .45s forwards}
+  .c-hero .foot{opacity:0;animation:riseIn .8s var(--ease) .8s forwards}
+  @keyframes wordIn{to{opacity:1;transform:translateY(8%)}}
+  @keyframes riseIn{to{opacity:1;transform:none}}
+}
+
+/* ---------- Dark collection: one viewer, switchable pieces ---------- */
+.c-coll{background:var(--deep);color:var(--cream)}
+.c-coll .top{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:40px}
+.c-coll h2{font-size:clamp(44px,7vw,112px);letter-spacing:-.04em;line-height:.95;color:var(--cream)}
+.c-coll .top p{color:rgba(243,242,236,.65);max-width:30ch;font-size:15px}
+.c-coll .grid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:32px;align-items:center}
+.viewer{position:relative;border-radius:var(--r);background:radial-gradient(120% 90% at 50% 100%,rgba(243,242,236,.10),transparent 60%);min-height:520px;display:flex;flex-direction:column;justify-content:flex-end}
+.viewer model-viewer{width:100%;height:460px;--poster-color:transparent;--progress-bar-color:var(--accent);outline:none}
+.viewer .info{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;padding:0 8px 8px}
+.viewer .info h3{color:var(--cream);font-size:24px}
+.viewer .info .meta{color:rgba(243,242,236,.6);font-size:13px;margin-top:4px}
+.viewer .info .price{color:var(--cream);font-size:22px;margin-top:6px}
+.viewer .info .btn{flex:none}
+.pieces{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.piece{text-align:left;border-radius:var(--r);background:#F3F2EC;color:var(--ink);padding:14px 14px 12px;display:flex;flex-direction:column;gap:8px;border:2px solid transparent;transition:transform .35s var(--ease),border-color .25s;cursor:pointer}
+.piece:hover{transform:translateY(-4px)}
+.piece[aria-pressed="true"]{border-color:var(--accent)}
+.piece img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;background:#111}
+.piece b{font-weight:600;font-size:15px}
+.piece span{font-size:13px;color:var(--muted)}
+.piece .p{font-weight:600;color:var(--ink);font-size:14px}
+
+/* ---------- Manifesto: photo + green statement ---------- */
+.c-man{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);min-height:560px;border-radius:var(--r);overflow:hidden}
+.c-man .frame{border-radius:0;aspect-ratio:auto}
+.c-man .say{background:var(--green);color:var(--on-green);padding:clamp(32px,5vw,72px);display:flex;flex-direction:column;justify-content:center;gap:28px}
+.c-man .say p.big{font-family:var(--display);font-weight:600;font-size:clamp(26px,2.8vw,40px);line-height:1.2;letter-spacing:-.02em;max-width:22ch}
+.c-man .say p.big em{font-style:normal;color:var(--accent)}
+.c-man .say small{color:rgba(238,240,232,.7);font-size:14px;max-width:44ch}
+
+/* ---------- Materials: three uneven cards ---------- */
+.mats{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:16px;align-items:end}
+.mat{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+.mat .frame{border-radius:0;aspect-ratio:1}
+.mat:nth-child(2) .frame{aspect-ratio:4/5}
+.mat .t{padding:16px 18px 18px}
+.mat .t b{display:block;font-weight:600;font-size:16px}
+.mat .t span{font-size:14px;color:var(--muted)}
+
+/* ---------- Numbers band ---------- */
+.nums{background:var(--deep);color:var(--cream)}
+.nums .row{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.nums .n{font-family:var(--display);font-weight:800;font-size:clamp(40px,5vw,72px);letter-spacing:-.03em;line-height:1}
+.nums .l{color:rgba(243,242,236,.65);font-size:14px;margin-top:8px}
+
+/* ---------- Rooms ---------- */
+.rooms{display:grid;grid-template-columns:1.1fr 1fr 1.1fr;gap:16px;align-items:start}
+.rooms figure{display:flex;flex-direction:column;gap:10px}
+.rooms .frame{aspect-ratio:4/5}
+.rooms figure:nth-child(2) .frame{aspect-ratio:3/4}
+.rooms figcaption{font-size:14px;color:var(--ink-2)}
+.rooms figcaption b{font-weight:600;color:var(--ink);margin-right:8px}
+
+/* ---------- Closing ---------- */
+.close{text-align:center;padding:clamp(72px,10vw,140px) 0 clamp(56px,8vw,110px)}
+.close .big{font-family:var(--display);font-weight:800;font-size:clamp(56px,11vw,180px);letter-spacing:-.05em;line-height:.9;color:var(--ink)}
+.close form{display:flex;gap:8px;justify-content:center;margin-top:40px;flex-wrap:wrap}
+.close input{height:50px;width:min(320px,100%);border:1px solid var(--line-strong);border-radius:var(--pill);padding:0 20px;background:var(--surface);color:var(--ink)}
+.close input::placeholder{color:var(--muted)}
+.close small{display:block;margin-top:14px;color:var(--muted);font-size:13px}
+
+/* ---------- Mobile ---------- */
+@media (max-width:900px){
+  .c-hero{min-height:0;padding:8px 0 32px}
+  .c-hero .word{inset:0 0 auto 0;height:calc(84vw + 8px);align-items:flex-end;padding-bottom:7vw}
+  .c-hero .word span{font-size:25.5vw;transform:none}
+  .c-hero model-viewer{width:100vw;height:84vw;margin:0 calc(-1 * var(--gutter))}
+  .c-hero .foot{grid-template-columns:1fr;gap:18px}
+  .c-hero .foot .actions .btn{flex:1}
+  .c-coll .top{flex-direction:column;align-items:flex-start;gap:12px}
+  .c-coll .grid{grid-template-columns:1fr;gap:20px}
+  .viewer{min-height:0}
+  .viewer model-viewer{height:70vw}
+  .pieces{grid-template-columns:repeat(3,1fr);gap:8px}
+  .piece{padding:8px}
+  .piece span{display:none}
+  .c-man{grid-template-columns:1fr;min-height:0}
+  .c-man .frame{aspect-ratio:4/3}
+  .mats{grid-template-columns:1fr;align-items:stretch}
+  .mat .frame,.mat:nth-child(2) .frame{aspect-ratio:3/2}
+  .nums .row{grid-template-columns:1fr 1fr;gap:28px 16px}
+  .rooms{grid-template-columns:1fr}
+  .rooms .frame,.rooms figure:nth-child(2) .frame{aspect-ratio:4/3}
+  .close .big{font-size:22vw}
+}
