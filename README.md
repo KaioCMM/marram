@@ -9,7 +9,7 @@ catalogue and a product page. One design system, light and dark mode, responsive
 
 ## In motion
 
-A 56-second walkthrough of the live site (recorded, not mocked):
+A 56-second walkthrough of the live site, recorded in the browser:
 
 https://github.com/user-attachments/assets/76397bb0-b408-4699-885f-ec153acaef62
 
