@@ -3,7 +3,7 @@
 Fictional modular-furniture brand built as a UI/UX portfolio piece in the same niche as high-end
 sofa and upholstery stores. Three pages, one design system, light and dark mode, responsive.
 
-**Live preview:** open `index.html` in a browser (no build step). Append `?theme=dark` to force dark mode.
+**Live:** https://kaiocmm.github.io/marram/ (GitHub Pages, branch `main`). Locally, open `index.html`; no build step. Append `?theme=dark` to force dark mode.
 
 ## Pages
 
