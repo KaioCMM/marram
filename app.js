@@ -124,4 +124,18 @@
     recalc();
     document.body.classList.add('has-sticky');
   }
+
+  /* Home: 3D collection switcher, one WebGL context for six pieces. Reduced motion stops auto-rotate. */
+  if (reduce) document.querySelectorAll('model-viewer').forEach(m => m.removeAttribute('auto-rotate'));
+  const mv = document.getElementById('coll-model');
+  if (mv) {
+    const name = document.querySelector('[data-name]'), meta = document.querySelector('[data-meta]'), priceOut = document.querySelector('.viewer [data-price]');
+    document.querySelectorAll('.piece').forEach(b => b.addEventListener('click', () => {
+      document.querySelectorAll('.piece').forEach(x => x.setAttribute('aria-pressed', 'false'));
+      b.setAttribute('aria-pressed', 'true');
+      mv.src = b.dataset.src; mv.alt = b.dataset.name + ', turnable in 3D';
+      mv.cameraOrbit = b.dataset.orbit; mv.jumpCameraToGoal?.();
+      name.textContent = b.dataset.name; meta.textContent = b.dataset.meta; priceOut.textContent = b.dataset.price;
+    }));
+  }
 })();

@@ -18,8 +18,6 @@ if 'all' in jobs or 'desk' in jobs:
     shot("index.html","home-desktop",1440,6400); shot("collection.html","collection-desktop",1440,4200); shot("product.html","product-desktop",1440,4600)
 if 'all' in jobs or 'mob' in jobs:
     shot("index.html","home-mobile",390,9000); shot("collection.html","collection-mobile",390,7000); shot("product.html","product-mobile",390,7600)
-if 'cine' in jobs:
-    shot("cinema.html","cinema-desktop",1440,6200); shot("cinema.html","cinema-mobile",390,7400); shot("cinema.html?theme=dark","cinema-fold-dark",1440,900); shot("cinema.html","cinema-fold",1440,900)
 if 'all' in jobs or 'dark' in jobs:
     shot("index.html?theme=dark","home-dark",1440,6400); shot("product.html?theme=dark","product-fold-dark",1440,900)
 if 'all' in jobs or 'fold' in jobs:
