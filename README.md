@@ -11,7 +11,7 @@ catalogue and a product page. One design system, light and dark mode, responsive
 
 ![Turn them around: four 3D pieces switching into one viewer](docs/home-pieces.jpg)
 
-![Materials: pick a swatch, the close-up follows. Leather and wood close-ups are rendered from the 3D models](docs/home-materials.jpg)
+![Materials: pick a swatch, the close-up follows](docs/home-materials.jpg)
 
 ## Pages
 
@@ -77,7 +77,7 @@ Captured at 1440 × 900 (a common laptop and desktop viewport) and 390 px wide f
   IntersectionObserver, hover transitions on `transform`/`opacity` only. Everything collapses to static under `prefers-reduced-motion`.
 - **Accessibility:** skip link, visible focus rings, labelled icon buttons, decorative icons hidden,
   `scroll-margin-top` under the sticky header, 16 px inputs on mobile, `color-scheme` and `theme-color` per theme.
-- **Images:** Unsplash photography (free licence) for rooms, plus studio renders and material close-ups of the four 3D pieces made with `<model-viewer>` on the brand's own background, so catalogue, 3D and materials match. Product names, prices and specs are sample data.
+- **Images:** Unsplash photography (free licence) for rooms, plus studio renders of the four 3D pieces made with `<model-viewer>` on the brand's own background, so catalogue and 3D match. Material close-ups are photographs, never renders. Product names, prices and specs are sample data.
 
 ## Run it locally
 
