@@ -7,6 +7,26 @@ It is meant to read as the brand's real website: a home that opens on a piece yo
 in 3D, a collection with a 3D viewer, the Dune modular system with a live price builder, then the
 catalogue and a product page. One design system, light and dark mode, responsive, no framework.
 
+## In motion
+
+<!-- video: added through the GitHub editor so it plays inline -->
+
+| The chair follows your pointer | Four pieces, one 3D viewer |
+|---|---|
+| ![The 3D chair turning with the pointer, then dragged](docs/gifs/hero.gif) | ![Switching between the four 3D pieces](docs/gifs/3d-pieces.gif) |
+| **Dune builder draws the sofa** | **Dark mode grows from the button** |
+| ![Adding modules and the plan view drawing them in](docs/gifs/dune-builder.gif) | ![Theme switching in a circle from the toggle](docs/gifs/dark-mode.gif) |
+
+<details>
+<summary>Two more: materials rail and the page transition</summary>
+
+![Picking swatches and the close-up following](docs/gifs/materials.gif)
+
+![The card photo becoming the product gallery across pages](docs/gifs/page-transition.gif)
+</details>
+
+## Stills
+
 ![Home: giant wordmark behind a turnable 3D lounge chair](docs/home-fold.jpg)
 
 ![Turn them around: four 3D pieces switching into one viewer](docs/home-pieces.jpg)
