@@ -279,13 +279,6 @@ p+p{margin-top:1em}
 .fabric b{font-weight:600;display:block}
 .fabric span{color:rgba(238,240,232,.7)}
 
-.workshop{display:grid;grid-template-columns:2fr 1fr 1fr;gap:16px;margin-top:40px}
-.workshop .frame:first-child{grid-row:span 2;aspect-ratio:auto;min-height:100%}
-.workshop .frame:not(:first-child){aspect-ratio:1}
-.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:48px}
-.fact{border-top:1px solid var(--line-strong);padding-top:18px}
-.fact .big{font-family:var(--display);font-weight:700;font-size:40px;letter-spacing:-.02em;line-height:1}
-.fact p{color:var(--ink-2);margin-top:8px;font-size:15px}
 
 .quotes{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,4vw,64px)}
 .rooms+.quotes{margin-top:clamp(40px,5vw,64px);padding-top:clamp(32px,4vw,48px);border-top:1px solid var(--line)}
@@ -462,7 +455,7 @@ p+p{margin-top:1em}
 [data-theme="dark"]{--cream:#ECEBE3;--deep:#0A100D}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--cream:#ECEBE3;--deep:#0A100D}}
 
-main{overflow:hidden}
+.c-hero{overflow:hidden}
 
 /* ---------- Hero: wordmark behind, 3D piece in front ---------- */
 .c-hero{position:relative;min-height:min(calc(100dvh - 68px),880px);display:grid;grid-template-rows:1fr auto;padding-bottom:40px}
@@ -680,4 +673,115 @@ body.locked{overflow:hidden}
   .mats-media{order:-1}
   .mat-big{aspect-ratio:4/3;max-height:none}
   .sw{height:38px;font-size:13px}
+}
+
+
+/* =========================================================
+   PACKAGE: plan view, shoppable rooms, process strip, transitions
+   ========================================================= */
+
+/* ---------- Cross-document view transitions (Chrome/Edge; others fall back to a plain load) ---------- */
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.35s}
+@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+/* theme toggle: the new theme grows in a circle from the button (clip set in JS) */
+html.theme-swap::view-transition-old(root){animation:none;mix-blend-mode:normal}
+html.theme-swap::view-transition-new(root){animation:none;mix-blend-mode:normal}
+
+/* ---------- Dune plan view ---------- */
+.plan{display:flex;flex-direction:column;gap:12px}
+.plan-board{position:relative;aspect-ratio:4/3;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:16.666% 22.222%;background-position:-1px -1px}
+.pm{position:absolute;left:calc(var(--c) * 16.666% + 5px);top:calc(var(--r) * 22.222% + 5px);width:calc(var(--w) * 16.666% - 10px);height:calc(var(--h) * 22.222% - 10px);
+  border-radius:8px;background:#B9B4A6;box-shadow:inset 0 0 0 1px rgba(20,31,25,.18);transition:left .5s var(--ease),top .5s var(--ease),width .5s var(--ease),height .5s var(--ease),transform .45s var(--ease),opacity .3s}
+.pm.seat::before,.pm.corner::before{content:"";position:absolute;left:6px;right:6px;top:6px;height:22%;border-radius:4px;background:rgba(20,31,25,.22)}
+.pm.corner::after{content:"";position:absolute;top:6px;bottom:6px;left:6px;width:22%;border-radius:4px;background:rgba(20,31,25,.22)}
+.pm.corner.flip::after{left:auto;right:6px}
+.pm.chaise{background:#AFAA9B}
+.pm.ottoman{background:#C4BFB1;border-radius:50%}
+@media (prefers-reduced-motion:no-preference){.pm.new{animation:pmIn .5s var(--ease) both}@keyframes pmIn{from{transform:scale(.6);opacity:0}}}
+.pm.bye{transform:scale(.6);opacity:0}
+.plan-empty{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-size:14px;text-align:center;padding:24px}
+.plan-foot{display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:13px;color:var(--muted)}
+.plan-dim{font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.plan-legend{display:flex;gap:14px;flex-wrap:wrap}
+.plan-legend span{display:inline-flex;align-items:center;gap:6px}
+.plan-legend .k{width:14px;height:10px;border-radius:3px;background:#B9B4A6;box-shadow:inset 0 0 0 1px rgba(20,31,25,.18)}
+.plan-legend .k.chaise{background:#AFAA9B}.plan-legend .k.ottoman{background:#C4BFB1;border-radius:50%}
+[data-theme="dark"] .pm{box-shadow:inset 0 0 0 1px rgba(236,235,227,.2)}
+
+/* ---------- Shoppable rooms ---------- */
+.rooms .room .frame{position:relative}
+.dot{position:absolute;left:var(--x);top:var(--y);width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;background:var(--bg);display:grid;place-items:center;box-shadow:0 2px 10px rgba(0,0,0,.25);z-index:2}
+.dot::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--accent)}
+@media (prefers-reduced-motion:no-preference){.dot::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--accent);opacity:0;animation:ping 2.4s var(--ease) infinite}@keyframes ping{0%{transform:scale(.6);opacity:.9}70%,100%{transform:scale(1.5);opacity:0}}}
+.dot .tip{position:absolute;left:50%;bottom:calc(100% + 10px);transform:translate(-50%,6px);background:var(--ink);color:var(--bg);padding:8px 12px;border-radius:8px;font-size:13px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .25s var(--ease),transform .25s var(--ease);display:flex;flex-direction:column;gap:1px}
+.dot .tip b{font-weight:600}
+.dot:hover .tip,.dot:focus-visible .tip,.room:hover .dot .tip{opacity:1;transform:translate(-50%,0)}
+.room .frame img{transition:transform .9s var(--ease),filter .4s}
+.room:hover .frame img{transform:scale(1.03)}
+.rooms figure:nth-child(2) .frame{aspect-ratio:3/4}
+
+/* ---------- Process strip: pinned section, track pans with the scroll ---------- */
+.proc{position:relative;height:320vh}
+.proc-sticky{position:sticky;top:68px;height:calc(100vh - 68px);overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:clamp(24px,3vw,40px);padding:24px 0}
+.proc-head{max-width:720px}
+.proc-sticky>.container{width:100%}
+.proc-head p{margin-top:12px}
+.proc-track{display:flex;gap:20px;padding-left:max(var(--gutter),calc((100vw - var(--container)) / 2 + var(--gutter)));padding-right:var(--gutter);width:max-content;will-change:transform}
+.step{flex:none;width:min(440px,78vw);display:flex;flex-direction:column;gap:14px}
+.step .frame{aspect-ratio:4/3}
+.step .when{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-2)}
+[data-theme="dark"] .step .when{color:var(--accent)}
+.step h3{margin-top:4px}
+.step p{color:var(--ink-2);font-size:15px;margin-top:6px;max-width:40ch}
+.step-end{justify-content:center;background:var(--green);color:var(--on-green);border-radius:var(--r);padding:32px}
+.step-end h3{color:var(--on-green);font-size:26px}
+.step-end p{color:rgba(238,240,232,.8)}
+.step-end .btn{align-self:flex-start;margin-top:18px}
+@supports (animation-timeline:scroll()) and (view-timeline-name:--a){
+  .proc{view-timeline-name:--proc}
+  @media (prefers-reduced-motion:no-preference){
+    .proc-track{animation:pan linear both;animation-timeline:--proc;animation-range:contain 0% contain 100%}
+    @keyframes pan{to{transform:translateX(calc(-100% + 100vw))}}
+  }
+}
+/* no scroll timelines, or reduced motion: a plain horizontal scroller */
+@supports not ((animation-timeline:scroll()) and (view-timeline-name:--a)){
+  .proc{height:auto}.proc-sticky{position:static;height:auto;overflow:visible}
+  .proc-track{overflow-x:auto;width:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin}
+  .step{scroll-snap-align:start}
+}
+@media (prefers-reduced-motion:reduce){
+  .proc{height:auto}.proc-sticky{position:static;height:auto;overflow:visible}
+  .proc-track{overflow-x:auto;width:auto;scroll-snap-type:x mandatory;padding-bottom:12px;animation:none}
+  .step{scroll-snap-align:start}
+}
+
+/* ---------- Manifesto: words ink in as you read (line by line, driven by the scroll) ---------- */
+.c-man .say p.big .w{display:inline-block}
+@supports (animation-timeline:view()){
+  @media (prefers-reduced-motion:no-preference){
+    .c-man .say p.big .w{opacity:.26;animation-name:ink;animation-timing-function:linear;animation-fill-mode:both;animation-timeline:view();animation-range:entry 100% cover 38%}
+    .c-man .say p.big .w:nth-child(3n+2){animation-range:entry 100% cover 44%}
+    .c-man .say p.big .w:nth-child(3n+3){animation-range:entry 100% cover 50%}
+    @keyframes ink{to{opacity:1}}
+  }
+}
+
+/* ---------- Collection: second image on hover ---------- */
+.card .frame img.alt{position:absolute;inset:0;opacity:0;transition:opacity .45s var(--ease),transform .9s var(--ease)}
+.card:hover .frame img.alt{opacity:1}
+
+/* ---------- Hero: cursor hint ---------- */
+.c-hero .stage.live model-viewer{cursor:grab}
+
+@media (max-width:860px){
+  .plan-board{aspect-ratio:4/3}
+  .plan-foot{flex-direction:column;align-items:flex-start;gap:8px}
+  .proc{height:auto}.proc-sticky{position:static;height:auto;overflow:visible;padding:0}
+  .proc-track{overflow-x:auto;width:auto;scroll-snap-type:x mandatory;padding:0 var(--gutter) 12px;animation:none;gap:12px}
+  .step{width:78vw;scroll-snap-align:start}
+  .step-end{padding:22px}
+  .rooms figure:nth-child(2) .frame{aspect-ratio:4/3}
 }

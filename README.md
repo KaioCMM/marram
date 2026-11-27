@@ -11,13 +11,15 @@ catalogue and a product page. One design system, light and dark mode, responsive
 
 ![Turn them around: four 3D pieces switching into one viewer](docs/home-pieces.jpg)
 
+![Dune builder: add modules and the plan view draws the sofa](docs/home-builder.jpg)
+
 ![Materials: pick a swatch, the close-up follows](docs/home-materials.jpg)
 
 ## Pages
 
 | Page | What it does |
 |---|---|
-| [Home](https://kaiocmm.github.io/marram/) `index.html` | 3D opening (drag the chair), "Turn them around" with six 3D pieces switching into one viewer, Dune builder with live price, manifesto, materials, workshop, numbers, rooms, reviews, FAQ, closing with design call and newsletter |
+| [Home](https://kaiocmm.github.io/marram/) `index.html` | 3D opening (the chair follows your pointer, then turns on its own), four 3D pieces switching into one viewer, Dune builder with a live plan view and price, manifesto that inks in as you read, materials rail with photographic close-ups, workshop as a pinned four-step strip that pans with the scroll, shoppable rooms, reviews, FAQ, closing |
 | [Collection](https://kaiocmm.github.io/marram/collection.html) `collection.html` | Catalogue with filter chips and sort (state mirrored in the URL), promo tile inside the grid, empty state |
 | [Product](https://kaiocmm.github.io/marram/product.html?p=tarn) `product.html?p=…` | One template for all eleven pieces, filled from the catalogue in `app.js`: 3D viewer first when the piece has a model, photos otherwise, finish swatches, Dune layouts with live price, quantity, four hero specs, related pieces, sticky mobile buy bar |
 | [Help](https://kaiocmm.github.io/marram/info.html) `info.html` | Delivery and returns, care, warranty, trade program, contact, privacy. Every footer link lands somewhere real |
@@ -73,8 +75,7 @@ Captured at 1440 × 900 (a common laptop and desktop viewport) and 390 px wide f
 - **3D:** glTF models from [Poly Haven](https://polyhaven.com) (CC0), rendered with Google's
   [`<model-viewer>`](https://modelviewer.dev) web component. Drag to turn, auto-rotate switched off under
   `prefers-reduced-motion`, one WebGL context for the whole collection band. Models live in `models/` (about 10 MB, 1k textures).
-- **Motion:** entry choreography on the opening (wordmark, then the piece, then the copy), scroll reveal via
-  IntersectionObserver, hover transitions on `transform`/`opacity` only. Everything collapses to static under `prefers-reduced-motion`.
+- **Motion, all motivated:** entry choreography on the opening; the hero piece follows the pointer; the Dune plan view animates each module in; the manifesto inks in word by word and the workshop strip pans, both on CSS scroll-driven animations (no scroll listeners); cross-document View Transitions morph a card into its product page; the theme toggle grows the new theme in a circle from the button. Everything collapses to static under `prefers-reduced-motion`, and browsers without scroll timelines or view transitions get the plain version.
 - **Accessibility:** skip link, visible focus rings, labelled icon buttons, decorative icons hidden,
   `scroll-margin-top` under the sticky header, 16 px inputs on mobile, `color-scheme` and `theme-color` per theme.
 - **Images:** Unsplash photography (free licence) for rooms, plus studio renders of the four 3D pieces made with `<model-viewer>` on the brand's own background, so catalogue and 3D match. Material close-ups are photographs, never renders. Product names, prices and specs are sample data.

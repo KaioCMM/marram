@@ -56,17 +56,25 @@
   const src = (n, s = '') => `img/${n}${s}.jpg`;
   const cardHTML = (slug, p, cls = '') => `
     <a class="card reveal ${p.wide ? 'wide' : ''} ${cls}" href="product.html?p=${slug}" data-cat="${p.cat}" data-price="${p.price}" data-order="${ORDER.indexOf(slug)}">
-      <div class="frame zoom">${p.model ? `<img class="only-light" src="${src(p.img, '-800')}" alt="${p.name}" loading="lazy"><img class="only-dark" src="${src(p.img.replace('-light', '-dark'), '-800')}" alt="${p.name}" loading="lazy">` : `<img src="${src(p.img, p.wide ? '' : '-800')}" alt="${p.name}" loading="lazy">`}${p.tag ? `<span class="tag">${p.tag}</span>` : ''}${p.model ? '<span class="tag tag-3d"><i aria-hidden="true" class="ph ph-cube"></i>3D</span>' : ''}</div>
+      <div class="frame zoom" style="view-transition-name:vt-${slug}">${p.model ? `<img class="only-light" src="${src(p.img, '-800')}" alt="${p.name}" loading="lazy"><img class="only-dark" src="${src(p.img.replace('-light', '-dark'), '-800')}" alt="${p.name}" loading="lazy">` : `<img src="${src(p.img, p.wide ? '' : '-800')}" alt="${p.name}" loading="lazy">${p.imgs[1] ? `<img class="alt" src="${src(p.imgs[1], '-800')}" alt="" loading="lazy">` : ''}`}${p.tag ? `<span class="tag">${p.tag}</span>` : ''}${p.model ? '<span class="tag tag-3d"><i aria-hidden="true" class="ph ph-cube"></i>3D</span>' : ''}</div>
       <div class="meta"><div><div class="name">${p.name}</div><div class="sub">${p.sub}</div></div><span class="price">${money(p.price)}</span></div>
     </a>`;
 
   /* ---------- Theme ---------- */
   const saved = localStorage.getItem('marram-theme');
   if (saved) root.setAttribute('data-theme', saved);
-  $$('.theme-btn').forEach(b => b.addEventListener('click', () => {
+  $$('.theme-btn').forEach(b => b.addEventListener('click', e => {
     const dark = root.getAttribute('data-theme') === 'dark' || (!root.getAttribute('data-theme') && matchMedia('(prefers-color-scheme: dark)').matches);
     const next = dark ? 'light' : 'dark';
-    root.setAttribute('data-theme', next); localStorage.setItem('marram-theme', next);
+    const apply = () => { root.setAttribute('data-theme', next); localStorage.setItem('marram-theme', next); };
+    /* the new theme grows in a circle from the button; browsers without view transitions just switch */
+    if (reduce || !document.startViewTransition) { apply(); return; }
+    const x = e.clientX || innerWidth - 80, y = e.clientY || 34;
+    const r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    root.classList.add('theme-swap');
+    const t = document.startViewTransition(apply);
+    t.ready.then(() => root.animate({ clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${r}px at ${x}px ${y}px)`] }, { duration: 550, easing: 'cubic-bezier(.16,1,.3,1)', pseudoElement: '::view-transition-new(root)' }));
+    t.finished.finally(() => root.classList.remove('theme-swap'));
   }));
 
   /* ---------- Reveal (IntersectionObserver, never a scroll listener) ---------- */
@@ -175,11 +183,85 @@
       $('[data-minus]', s).addEventListener('click', () => { out.value = Math.max(0, +out.value - 1); update(); });
       $('[data-plus]', s).addEventListener('click', () => { out.value = Math.min(8, +out.value + 1); update(); });
     });
+    /* plan view: seats in a row, a corner turns the row, a chaise sticks out, the ottoman floats in front */
+    const board = $('[data-plan]', builder), dim = $('[data-dim]', builder);
+    const drawPlan = () => {
+      const q = {}; $$('.module', builder).forEach(m => q[m.dataset.type] = +$('output', m).value);
+      const items = [];
+      const seats = q.seat, corners = Math.min(q.corner, 2), chaise = Math.min(q.chaise, 2), ott = Math.min(q.ottoman, 3);
+      let c = 0, row = 1, width = 0, depth = 1;
+      if (corners >= 1) { items.push({ t: 'corner', c: 0, r: 1, w: 1, h: 1 }); c = 1; }
+      const downSeats = corners >= 1 ? Math.min(2, Math.floor(seats / 2)) : 0;
+      for (let i = 0; i < seats - downSeats; i++) { items.push({ t: 'seat', c: c++, r: 1, w: 1, h: 1 }); }
+      for (let i = 0; i < downSeats; i++) { items.push({ t: 'seat', c: 0, r: 2 + i, w: 1, h: 1, down: true }); depth = Math.max(depth, 2 + i); }
+      if (corners >= 2) { items.push({ t: 'corner', c: c++, r: 1, w: 1, h: 1, flip: true }); }
+      for (let i = 0; i < chaise; i++) { items.push({ t: 'chaise', c: c++, r: 1, w: 1, h: 2 }); depth = Math.max(depth, 2); }
+      width = c;
+      const bottom = Math.max(...items.map(i => i.r + i.h), 2);
+      for (let i = 0; i < ott; i++) { items.push({ t: 'ottoman', c: (downSeats ? 1.2 : 0.2) + i * 1.15, r: bottom + 0.35, w: 1, h: 1 }); }
+      /* centre the layout on a 6 x 4.5 grid (square cells on a 4:3 board) */
+      const minR = Math.min(...items.map(i => i.r), 1);
+      const maxC = Math.max(...items.map(i => i.c + i.w), 1), maxR = Math.max(...items.map(i => i.r + i.h), 2);
+      const ox = (6 - maxC) / 2, oy = (4.5 - (maxR - minR)) / 2 - minR;
+      const keys = items.map((it, i) => it.t + ':' + i);
+      const existing = $$('.pm', board);
+      existing.forEach((el, i) => { if (i >= items.length || el.dataset.t !== items[i].t) { el.classList.add('bye'); setTimeout(() => el.remove(), 300); } });
+      let k = 0;
+      items.forEach((it, i) => {
+        let el = existing[i] && existing[i].dataset.t === it.t && !existing[i].classList.contains('bye') ? existing[i] : null;
+        if (!el) { el = document.createElement('div'); el.className = 'pm ' + it.t + ' new'; el.dataset.t = it.t; board.appendChild(el); setTimeout(() => el.classList.remove('new'), 600); }
+        el.classList.toggle('flip', !!it.flip);
+        el.style.setProperty('--c', ox + it.c); el.style.setProperty('--r', oy + it.r); el.style.setProperty('--w', it.w); el.style.setProperty('--h', it.h);
+      });
+      const emptyEl = $('.plan-empty', board);
+      if (!items.length) { if (!emptyEl) board.insertAdjacentHTML('beforeend', '<div class="plan-empty">Add a seat to start a layout.</div>'); } else emptyEl?.remove();
+      const wcm = Math.max(width, 1) * 95, dcm = (depth > 1 ? depth : 1) * 95;
+      dim.textContent = items.length ? `${wcm} × ${dcm} cm` : '';
+    };
+    builder.addEventListener('click', e => { if (e.target.closest('[data-minus],[data-plus]')) drawPlan(); });
+    drawPlan();
     $('[data-add-layout]', builder)?.addEventListener('click', () => {
       const parts = $$('.module', builder).map(m => [+$('output', m).value, $('.n', m).textContent]).filter(([q]) => q > 0).map(([q, n]) => `${q} ${n.toLowerCase()}`).join(', ');
       addToCart('dune-three-seat', 'Custom layout: ' + parts, +builder.dataset.sum);
     });
     update();
+  }
+
+  /* ---------- Home: the hero piece follows the pointer, then goes back to its slow turn ---------- */
+  const heroMv = $('#hero-model');
+  if (heroMv && !reduce && matchMedia('(hover:hover)').matches) {
+    const stage = heroMv.closest('.stage'); stage.classList.add('live');
+    let raf = 0, idle = 0, px = 0, py = 0;
+    const base = { yaw: -28, pitch: 80 };
+    const paint = () => { raf = 0; heroMv.cameraOrbit = `${base.yaw + px * 22}deg ${base.pitch - py * 7}deg 105%`; };
+    stage.addEventListener('pointermove', e => {
+      const r = stage.getBoundingClientRect();
+      px = ((e.clientX - r.left) / r.width - .5) * 2; py = ((e.clientY - r.top) / r.height - .5) * 2;
+      heroMv.removeAttribute('auto-rotate');
+      if (!raf) raf = requestAnimationFrame(paint);
+      clearTimeout(idle); idle = setTimeout(() => heroMv.setAttribute('auto-rotate', ''), 1800);
+    });
+    stage.addEventListener('pointerleave', () => { clearTimeout(idle); idle = setTimeout(() => heroMv.setAttribute('auto-rotate', ''), 600); });
+  }
+
+  /* ---------- Home: manifesto words, so the scroll-driven ink-in has something to grab ---------- */
+  const big = $('.c-man .say p.big');
+  if (big) {
+    let i = 0;
+    const wrap = node => {
+      [...node.childNodes].forEach(n => {
+        if (n.nodeType === 3) {
+          const frag = document.createDocumentFragment();
+          n.textContent.split(/(\s+)/).forEach(part => {
+            if (!part) return;
+            if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+            const w = document.createElement('span'); w.className = 'w'; w.style.setProperty('--i', i++); w.textContent = part; frag.appendChild(w);
+          });
+          n.replaceWith(frag);
+        } else if (n.nodeType === 1) wrap(n);
+      });
+    };
+    wrap(big);
   }
 
   /* ---------- Home: materials rail. Pick a swatch, the close-up and caption follow. ---------- */
@@ -260,6 +342,7 @@
     $('[data-sticky-name]').textContent = p.name; $('[data-about]').textContent = p.about;
     /* gallery: 3D first when the piece has a model, then photos */
     const main = $('[data-main]'), thumbs = $('.thumbs');
+    main.style.viewTransitionName = 'vt-' + key;
     const slides = [];
     if (p.model) slides.push({ model: p.model, orbit: p.orbit, alt: p.name + ', turnable in 3D', thumb: src(p.img, '-800') });
     p.imgs.forEach(i => slides.push({ img: src(i), alt: p.name, thumb: src(i, '-800') }));

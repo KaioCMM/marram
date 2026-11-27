@@ -22,7 +22,7 @@
 <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,700,800&f[]=general-sans@400,500,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%231F3D30%27 stroke-width=%272%27 stroke-linecap=%27round%27%3E%3Cpath d=%27M12 22V9%27/%3E%3Cpath d=%27M12 9c0-4 2-6 5-7%27/%3E%3Cpath d=%27M12 12c0-4-2-6-5-7%27/%3E%3Cpath d=%27M12 16c1-3 3-4 6-4%27/%3E%3Cpath d=%27M12 16c-1-3-3-4-6-4%27/%3E%3C/svg%3E">
-<link rel="stylesheet" href="styles.css?v=20261127g">
+<link rel="stylesheet" href="styles.css?v=20261127h">
 <script>try{var q=new URLSearchParams(location.search).get('theme');var t=q||localStorage.getItem('marram-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <script type="module" src="https://unpkg.com/@google/model-viewer@4.0.0/dist/model-viewer.min.js"></script>
 </head>
@@ -76,19 +76,22 @@
     </div>
   </section>
 
-  <!-- The Dune system: real builder -->
+  <!-- The Dune system: real builder with a plan view -->
   <section class="section" id="builder">
     <div class="container builder" data-builder>
-      <div class="frame zoom reveal"><img src="img/dune-low.jpg" alt="Dune modules in pebble grey with the backrests removed" loading="lazy"></div>
+      <div class="plan reveal">
+        <div class="plan-board" data-plan aria-label="Your layout, seen from above" role="img"></div>
+        <div class="plan-foot"><span class="plan-dim" data-dim>285 × 95 cm</span><span class="plan-legend"><span><i class="k seat"></i>Seat</span><span><i class="k corner"></i>Corner</span><span><i class="k chaise"></i>Chaise</span><span><i class="k ottoman"></i>Ottoman</span></span></div>
+      </div>
       <div class="builder-panel reveal" data-delay="1">
         <h2>Dune. Start small, add as you go.</h2>
-        <p class="lead">Our modular sofa. Every module shares the same frame and fixings, so a two-seat today becomes a corner sofa when the room asks for it.</p>
+        <p class="lead">Our modular sofa. Add modules and watch the layout take shape; every module shares the same frame and clip, so the plan you draw today is the sofa that arrives.</p>
         <!-- sample prices -->
         <div class="modules">
-          <div class="module" data-price="890"><div><div class="n">Seat</div><div class="p">$890</div></div><div class="stepper"><button data-minus aria-label="Remove a seat">−</button><output>2</output><button data-plus aria-label="Add a seat">+</button></div></div>
-          <div class="module" data-price="1190"><div><div class="n">Corner</div><div class="p">$1,190</div></div><div class="stepper"><button data-minus aria-label="Remove a corner">−</button><output>1</output><button data-plus aria-label="Add a corner">+</button></div></div>
-          <div class="module" data-price="1340"><div><div class="n">Chaise</div><div class="p">$1,340</div></div><div class="stepper"><button data-minus aria-label="Remove a chaise">−</button><output>0</output><button data-plus aria-label="Add a chaise">+</button></div></div>
-          <div class="module" data-price="520"><div><div class="n">Ottoman</div><div class="p">$520</div></div><div class="stepper"><button data-minus aria-label="Remove an ottoman">−</button><output>1</output><button data-plus aria-label="Add an ottoman">+</button></div></div>
+          <div class="module" data-type="seat" data-price="890"><div><div class="n">Seat</div><div class="p">$890</div></div><div class="stepper"><button data-minus aria-label="Remove a seat">−</button><output>2</output><button data-plus aria-label="Add a seat">+</button></div></div>
+          <div class="module" data-type="corner" data-price="1190"><div><div class="n">Corner</div><div class="p">$1,190</div></div><div class="stepper"><button data-minus aria-label="Remove a corner">−</button><output>1</output><button data-plus aria-label="Add a corner">+</button></div></div>
+          <div class="module" data-type="chaise" data-price="1340"><div><div class="n">Chaise</div><div class="p">$1,340</div></div><div class="stepper"><button data-minus aria-label="Remove a chaise">−</button><output>0</output><button data-plus aria-label="Add a chaise">+</button></div></div>
+          <div class="module" data-type="ottoman" data-price="520"><div><div class="n">Ottoman</div><div class="p">$520</div></div><div class="stepper"><button data-minus aria-label="Remove an ottoman">−</button><output>1</output><button data-plus aria-label="Add an ottoman">+</button></div></div>
         </div>
         <div class="total">
           <div><div class="price" data-total>$0</div><small data-count>0 modules</small></div>
@@ -102,7 +105,7 @@
   <section class="section-tight">
     <div class="container">
       <div class="c-man reveal">
-        <div class="frame"><img src="img/dune-modules-colour.jpg" alt="Modules in four fabrics pulled apart and rearranged on a parquet floor" loading="lazy"></div>
+        <div class="frame"><img src="img/dune-corner.jpg" alt="Dune corner layout in pebble grey, seen from the side" loading="lazy"></div>
         <div class="say">
           <p class="big">A sofa should outlast the apartment. Ours are built to be <em>re-covered, re-arranged and moved</em> three times before they look lived in.</p>
           <small>Every piece is made after you order it, by twelve people in one workshop, and delivered by the same team that packs it.</small>
@@ -131,40 +134,54 @@
     </div>
   </section>
 
-  <!-- Workshop -->
-  <section class="section" id="workshop">
-    <div class="container">
-      <div class="section-head reveal">
+  <!-- Workshop: four steps, one horizontal pass -->
+  <section class="proc" id="workshop">
+    <div class="proc-sticky">
+      <div class="container"><div class="proc-head reveal">
         <h2>Built to order, one frame at a time.</h2>
-        <p class="lead">Kiln-dried beech frames, hand-cut foam, covers sewn in-house by twelve people. Nothing is made until you order it, so nothing sits in a warehouse. Three to five weeks from order to your door, and a ten-year warranty on every frame.</p>
-      </div>
-      <div class="workshop">
-        <div class="frame zoom reveal"><img src="img/workshop-maker.jpg" alt="A furniture maker sanding a beech frame in the workshop" loading="lazy"></div>
-        <div class="frame zoom reveal" data-delay="1"><img src="img/workshop-hands-800.jpg" alt="Hands marking a cut line on a plank" loading="lazy"></div>
-        <div class="frame zoom reveal" data-delay="2"><img src="img/workshop-plank-800.jpg" alt="Checking a planed board by hand" loading="lazy"></div>
+        <p class="lead">Nothing is made until you order it. Three to five weeks, four steps, twelve people in one workshop.</p>
+      </div></div>
+      <div class="proc-track">
+        <article class="step"><div class="frame"><img src="img/workshop-maker.jpg" alt="A maker sanding a beech frame" loading="lazy"></div><div class="t"><span class="when">Week 1</span><h3>The frame</h3><p>Kiln-dried beech, cut and joined by hand. Sinuous springs go in before anything soft touches it.</p></div></article>
+        <article class="step"><div class="frame"><img src="img/proc-cut.jpg" alt="Cutting upholstery fabric on the table" loading="lazy"></div><div class="t"><span class="when">Week 2</span><h3>Foam and cloth</h3><p>High-resilience foam cut to the module, fabric cut from the roll you chose, every piece from the same batch.</p></div></article>
+        <article class="step"><div class="frame"><img src="img/proc-sew.jpg" alt="Hands guiding fabric through a sewing machine" loading="lazy"></div><div class="t"><span class="when">Week 3</span><h3>Sewn in-house</h3><p>Covers with hidden zips, fitted on the frame, checked, taken off, and packed flat so they arrive without a crease.</p></div></article>
+        <article class="step"><div class="frame"><img src="img/proc-deliver.jpg" alt="A delivery driver wheeling boxes to a van" loading="lazy"></div><div class="t"><span class="when">Week 4 to 5</span><h3>To your room</h3><p>The team that packed it unpacks it, clicks the modules together and takes the boxes away.</p></div></article>
+        <article class="step step-end"><div class="t"><h3>Then it is yours for ten years, at least.</h3><p>Frame and springs guaranteed for a decade. Covers off and in the wash whenever you like.</p><a class="btn btn-accent" href="product.html?p=dune-three-seat">See the Dune system <i aria-hidden="true" class="ph ph-arrow-right"></i></a></div></article>
       </div>
     </div>
   </section>
 
-  <!-- Rooms and the people in them -->
-  <section class="section-tight">
+  <!-- Rooms you can shop: every dot is a piece that is really in the photo -->
+  <section class="section-tight" id="rooms">
     <div class="container">
-      <div class="row-head reveal"><div><h2>Rooms, lived in.</h2><p>Real homes, real light, and what the people who live there said a year later.</p></div></div>
+      <div class="row-head reveal"><div><h2>Rooms, lived in.</h2><p>Real homes, real light. Touch a dot to see the piece.</p></div></div>
       <div class="rooms">
-        <figure class="reveal"><div class="frame zoom"><img src="img/living-sage.jpg" alt="Sage sofa in a sunlit living room" loading="lazy"></div><figcaption><b>Lisbon</b>Cove sofa, sage</figcaption></figure>
-        <figure class="reveal" data-delay="1"><div class="frame zoom"><img src="img/dune-daybed.jpg" alt="Dune daybed on a red rug by a wood stove" loading="lazy"></div><figcaption><b>Oakland</b>Dune daybed, pebble</figcaption></figure>
-        <figure class="reveal" data-delay="2"><div class="frame zoom"><img src="img/living-green-square.jpg" alt="Green sofa in a plant-filled room" loading="lazy"></div><figcaption><b>Austin</b>Cove sofa, olive</figcaption></figure>
+        <figure class="room reveal">
+          <div class="frame"><img src="img/dune-person.jpg" alt="Someone reading on a Dune three-seat in a living room" loading="lazy">
+            <a class="dot" style="--x:52%;--y:64%" href="product.html?p=dune-three-seat" aria-label="Dune three-seat sofa, $3,290"><span class="tip"><b>Dune three-seat</b>$3,290</span></a></div>
+          <figcaption><b>Lisbon</b>Afternoon on the Dune three-seat, pebble</figcaption>
+        </figure>
+        <figure class="room reveal" data-delay="1">
+          <div class="frame"><img src="img/hero-dune-olive.jpg" alt="Cove sofa in olive wool in a bright living room" loading="lazy">
+            <a class="dot" style="--x:48%;--y:62%" href="product.html?p=cove" aria-label="Cove sofa, $2,460"><span class="tip"><b>Cove sofa</b>$2,460</span></a></div>
+          <figcaption><b>Porto</b>Cove sofa, olive wool, by the window</figcaption>
+        </figure>
+        <figure class="room reveal" data-delay="2">
+          <div class="frame"><img src="img/dune-daybed.jpg" alt="Dune daybed on a red rug by a wood stove" loading="lazy">
+            <a class="dot" style="--x:58%;--y:58%" href="product.html?p=dune-daybed" aria-label="Dune daybed, $5,420"><span class="tip"><b>Dune daybed</b>$5,420</span></a></div>
+          <figcaption><b>Oakland</b>Dune daybed, pebble, next to the stove</figcaption>
+        </figure>
       </div>
       <div class="quotes">
         <figure class="quote reveal">
           <span class="stars" aria-label="5 out of 5 stars">★★★★★</span>
           <p>“We bought two seats and a corner for a rental. Three moves later we have six modules and the same sofa.”</p>
-          <figcaption class="who"><span class="avatar">PR</span><span><b>Priya Raman</b>Oakland, Dune corner</span></figcaption>
+          <figcaption class="who"><span class="avatar">PR</span><span><b>Priya Raman</b>Oakland, Dune daybed</span></figcaption>
         </figure>
         <figure class="quote reveal" data-delay="1">
           <span class="stars" aria-label="5 out of 5 stars">★★★★★</span>
           <p>“The dog, the kids, red wine. Covers off, in the wash, back on in an hour. That alone was worth it.”</p>
-          <figcaption class="who"><span class="avatar">TH</span><span><b>Tomás Herrera</b>Austin, Cove sofa</span></figcaption>
+          <figcaption class="who"><span class="avatar">TH</span><span><b>Tomás Herrera</b>Porto, Cove sofa</span></figcaption>
         </figure>
       </div>
     </div>
@@ -248,6 +265,6 @@
     <div class="footer-bottom"><span>© 2026 Marram Furniture. A concept site by Káio César, not a real store.</span><a href="info.html#privacy">Privacy and terms</a></div>
   </div>
 </footer>
-<script src="app.js?v=20261127g"></script>
+<script src="app.js?v=20261127h"></script>
 </body>
 </html>
